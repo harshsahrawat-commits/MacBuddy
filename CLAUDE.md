@@ -18,6 +18,10 @@ Mac Buddy, a native macOS app in Swift: a small floating companion, Pebble, that
 
 There is none beyond `main` itself: `./scripts/install.sh` brings a person's own copy up to whatever is on `main`. A signed, ready-to-run download waits for the owner (`docs/DISTRIBUTION.md`).
 
+## Supermemory
+
+This project's space is `repo_macbuddy__b83a56686e89ee0f`. Never read or write `repo_macbuddy__82c663473ca51117`, which the plugin picks in a fresh clone; pass the right space by name. Move no memories between spaces unless the owner asks again, and check a memory against the source before using it.
+
 ## The words we use
 
 - **Pebble:** the character on the screen. **Strip**, **expanded panel** and **dashboard:** the app's three views, as in `README.md`.
