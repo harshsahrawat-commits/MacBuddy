@@ -20,7 +20,7 @@ There is none beyond `main` itself: `./scripts/install.sh` brings a person's own
 
 ## Supermemory
 
-This project's space is `repo_macbuddy__b83a56686e89ee0f`. Never read or write `repo_macbuddy__82c663473ca51117`, which the plugin picks in a fresh clone; pass the right space by name. Move no memories between spaces unless the owner asks again, and check a memory against the source before using it.
+This project's space is `repo_macbuddy__b83a56686e89ee0f`, pinned in `.claude/.supermemory-claude/config.json`. Never read or write `repo_macbuddy__82c663473ca51117`, which the plugin works out for itself when nothing is pinned. Move no memories between spaces unless the owner asks again, and check a memory against the source before using it.
 
 ## The words we use
 

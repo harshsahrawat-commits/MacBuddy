@@ -19,6 +19,9 @@
 !/.claude/
 /.claude/*
 !/.claude/settings.json
+!/.claude/.supermemory-claude/
+/.claude/.supermemory-claude/*
+!/.claude/.supermemory-claude/config.json
 
 # Generated output and private data, anywhere in an allowed directory.
 .DS_Store
