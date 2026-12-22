@@ -44,3 +44,37 @@ jobs:
         run: ./scripts/scheduler-check.sh
       - name: Packaged runtime integration
         run: '"dist/Mac Buddy.app/Contents/MacOS/MacBuddy" --runtime-checks'
+
+  # The two copies of the shared rules change only through the rules robot (docs/working-rules.md, "Where rules
+  # and decisions live"). Its own pull request may change nothing else, and nobody else's may change them.
+  # Adding them for the first time passes.
+  shared-rules:
+    name: Shared rules change only through their robot
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Compare with the main branch
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          PUSHED_BY: ${{ github.actor }}
+          BRANCH: ${{ github.head_ref }}
+        shell: bash     # with pipefail, so a comparison that fails is not taken for "nothing changed"
+        run: |
+          copies='docs/working-rules\.md|docs/code-review\.md'
+          if [ "$BRANCH" = shared-rules-copy ]; then
+            robot="claude-rules-sync-harsh[bot]"
+            [ "$AUTHOR" = "$robot" ] && [ "$PUSHED_BY" = "$robot" ] || { echo "::error::Only the rules robot may use the branch shared-rules-copy."; exit 1; }
+            changed=$(git diff --name-only --no-renames HEAD^1 HEAD)
+            other=$(grep -vxE "$copies" <<<"$changed" || true)
+            gone=$(git diff --name-only --no-renames --diff-filter=D HEAD^1 HEAD)
+            [ -z "$other$gone" ] || { echo "::error::The robot's pull request may only rewrite the two copies."; exit 1; }
+          else
+            changed=$(git diff --name-only --no-renames --diff-filter=a HEAD^1 HEAD)
+            edited=$(grep -xE "$copies" <<<"$changed" || true)
+            [ -z "$edited" ] || { echo "::error::Change the master claude-working-rules instead; its robot copies it here."; exit 1; }
+          fi
