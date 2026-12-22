@@ -61,15 +61,20 @@ jobs:
       - name: Compare with the main branch
         env:
           AUTHOR: ${{ github.event.pull_request.user.login }}
+          PUSHED_BY: ${{ github.actor }}
           BRANCH: ${{ github.head_ref }}
+        shell: bash     # with pipefail, so a comparison that fails is not taken for "nothing changed"
         run: |
           copies='docs/working-rules\.md|docs/code-review\.md'
           if [ "$BRANCH" = shared-rules-copy ]; then
-            [ "$AUTHOR" = "claude-rules-sync-harsh[bot]" ] || { echo "::error::Only the rules robot may use the branch shared-rules-copy."; exit 1; }
-            other=$(git diff --name-only --no-renames HEAD^1 HEAD | grep -vxE "$copies" || true)
+            robot="claude-rules-sync-harsh[bot]"
+            [ "$AUTHOR" = "$robot" ] && [ "$PUSHED_BY" = "$robot" ] || { echo "::error::Only the rules robot may use the branch shared-rules-copy."; exit 1; }
+            changed=$(git diff --name-only --no-renames HEAD^1 HEAD)
+            other=$(grep -vxE "$copies" <<<"$changed" || true)
             gone=$(git diff --name-only --no-renames --diff-filter=D HEAD^1 HEAD)
             [ -z "$other$gone" ] || { echo "::error::The robot's pull request may only rewrite the two copies."; exit 1; }
           else
-            edited=$(git diff --name-only --no-renames --diff-filter=a HEAD^1 HEAD | grep -xE "$copies" || true)
+            changed=$(git diff --name-only --no-renames --diff-filter=a HEAD^1 HEAD)
+            edited=$(grep -xE "$copies" <<<"$changed" || true)
             [ -z "$edited" ] || { echo "::error::Change the master claude-working-rules instead; its robot copies it here."; exit 1; }
           fi
