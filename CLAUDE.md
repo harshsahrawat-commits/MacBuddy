@@ -12,7 +12,7 @@ Mac Buddy, a native macOS app in Swift: a small floating companion, Pebble, that
 
 ## Commands
 
-`CONTRIBUTING.md` holds them. They need an Apple-silicon Mac: `./scripts/build.sh`, then `./scripts/check.sh`, `./scripts/scheduler-check.sh`, `python3 scripts/install-checks.py` and the app's own `--runtime-checks`. `swift test` is not the way in. A cloud session cannot build the app; its pull request's check does, on GitHub's Mac.
+`CONTRIBUTING.md` holds them; they need an Apple-silicon Mac. How to check a change with them, on a Mac or in a cloud session (which cannot build the app), is the skill `verify` (`.claude/skills/verify/SKILL.md`).
 
 ## Production
 
