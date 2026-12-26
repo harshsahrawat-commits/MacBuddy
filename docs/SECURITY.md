@@ -31,11 +31,11 @@ To report a security problem, follow [SECURITY.md](../SECURITY.md) at the top of
 - Old preferences and history still open after a change, with a test (`CLAUDE.md`).
 - The installer builds first, puts the previous app back when a replacement fails, and leaves personal data alone (`scripts/install.sh`, checked by `scripts/install-checks.py`).
 - No outside Swift packages, and every GitHub action is fixed to one exact version (`Package.swift`, `.github/workflows/ci.yml`).
-- Only listed files can be committed; history, logs and captures stay out (`.gitignore`).
+- Personal data stays out of the repository. `.gitignore` blocks databases, logs and memory captures everywhere; pictures, PDF reports and `--diagnose` output are checked by eye before a commit.
 
 ## Not a worry
 
-Nothing is recorded here. Everything above is defended.
+No exceptions are recorded here. The app's limits are in [SECURITY.md](../SECURITY.md) and `docs/PRIVACY.md`.
 
 ## When unsure
 
