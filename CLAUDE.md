@@ -10,6 +10,8 @@
 
 Mac Buddy, a native macOS app in Swift: a small floating companion, Pebble, that shows CPU, graphics and memory use, gives calm advice, and keeps its history on the Mac. It is public source code that people build themselves (`README.md`); there is no server, no account and no download yet.
 
+Three one-page notes: read `docs/PRODUCT.md` before planning what the app does, `docs/DESIGN.md` before changing a view, a message or Pebble, and `docs/SECURITY.md` before touching saved history, the installer or the readers of the Mac, or reviewing such a change.
+
 ## Commands
 
 `CONTRIBUTING.md` holds them. They need an Apple-silicon Mac: `./scripts/build.sh`, then `./scripts/check.sh`, `./scripts/scheduler-check.sh`, `python3 scripts/install-checks.py` and the app's own `--runtime-checks`. `swift test` is not the way in. A cloud session cannot build the app; its pull request's check does, on GitHub's Mac.
